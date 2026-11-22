@@ -71,6 +71,7 @@ jobs:
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "version_code=$CODE" >> "$GITHUB_OUTPUT"
           cp "dist/FingerStore-v${VERSION}-module.zip" "dist/build_fingerprint_date-${CODE}-${VERSION}.zip"
+          (cd dist && sha256sum "build_fingerprint_date-${CODE}-${VERSION}.zip" >> SHA256SUMS && sha256sum -c SHA256SUMS)
       - name: Upload tested module, source, checksums
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
@@ -123,9 +124,10 @@ jobs:
           CODE="${{ needs.validate.outputs.version_code }}"
           gh release create "v$VERSION" \
             --target "$GITHUB_SHA" \
-            --title "FingerStore v$VERSION" \
+            --title "FingerStore v$VERSION — Android (Magisk / KernelSU)" \
             --prerelease \
             --notes-file CHANGELOG.md \
             "dist/build_fingerprint_date-${CODE}-${VERSION}.zip" \
+            "dist/FingerStore-v${VERSION}-module.zip" \
             "dist/FingerStore-v${VERSION}-source.zip" \
             dist/SHA256SUMS

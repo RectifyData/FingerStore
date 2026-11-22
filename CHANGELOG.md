@@ -1,3 +1,10 @@
+## v1.4.8 — organised verified release
+
+- Unifies Magisk/KernelSU installation around one tested module ZIP, retaining the KernelSU catalog-compatible filename.
+- Ships source archives, a standard module filename and SHA-256 checksums alongside the installer.
+- Leaves older release downloads available for compatibility and historical reference.
+- Does not silently install or modify devices.
+
 # Changelog
 
 ## v1.4.7 — Apply directly from catalog and streamlined tabs
